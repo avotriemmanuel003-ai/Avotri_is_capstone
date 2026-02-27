@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.analyseclass.ui.controllers.SettingsController">
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Settings" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Save" onAction="#onSave"/>
+                <Button text="Close" onAction="#onClose"/>
+            </HBox>
+
+            <HBox spacing="12" VBox.vgrow="ALWAYS">
+
+                <VBox spacing="10" styleClass="card" prefWidth="360">
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                    <Label text="GPA Threshold" style="-fx-font-weight: 900;"/>
+                    <Label fx:id="lblThresholdHint" text=""/>
+                    <Spinner fx:id="spThreshold" prefWidth="220"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS">
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                    <Label text="Programmes" style="-fx-font-weight: 900;"/>
+
+                    <HBox spacing="10">
+                        <TextField fx:id="txtProgramme" promptText="Programme name..." HBox.hgrow="ALWAYS"/>
+                        <Button text="Add" onAction="#onAddProgramme"/>
+                    </HBox>
+
+                    <ListView fx:id="lvProgrammes" VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="10">
+                        <Button text="Rename" onAction="#onRenameProgramme"/>
+                        <Button text="Delete" onAction="#onDeleteProgramme"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblProgMsg" text=""/>
+                    </HBox>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

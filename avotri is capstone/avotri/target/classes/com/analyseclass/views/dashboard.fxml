@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.analyseclass.ui.controllers.DashboardController">
+
+    <center>
+        <GridPane hgap="14" vgap="14">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="34"/>
+                <ColumnConstraints percentWidth="66"/>
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints percentHeight="18"/>
+                <RowConstraints percentHeight="82"/>
+            </rowConstraints>
+
+            <!-- Header -->
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnSpan="2">
+                <Label text="CLASS MONITOR" style="-fx-font-size: 12px; -fx-font-weight: 900; -fx-opacity: 0.9;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: 900;"/>
+            </HBox>
+
+            <!-- KPI column -->
+            <VBox spacing="12" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <VBox spacing="6" styleClass="card">
+                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                    <Label text="Total Students" style="-fx-font-weight: 900;"/>
+                    <Label fx:id="totalLbl" text="0" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                </VBox>
+
+                <VBox spacing="6" styleClass="card">
+                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                    <Label text="Active" style="-fx-font-weight: 900;"/>
+                    <Label fx:id="activeLbl" text="0" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                </VBox>
+
+                <VBox spacing="6" styleClass="card">
+                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                    <Label text="Inactive" style="-fx-font-weight: 900;"/>
+                    <Label fx:id="inactiveLbl" text="0" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                </VBox>
+
+                <VBox spacing="6" styleClass="card">
+                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                    <Label text="Average GPA" style="-fx-font-weight: 900;"/>
+                    <Label fx:id="avgGpaLbl" text="0.00" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Charts column -->
+            <VBox spacing="12" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <HBox spacing="12" VBox.vgrow="ALWAYS">
+                    <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                        <Label text="GPA Distribution" style="-fx-font-weight: 900;"/>
+                        <PieChart fx:id="gpaPie" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                        <Label text="GPA by Level" style="-fx-font-weight: 900;"/>
+                        <BarChart fx:id="gpaBar" VBox.vgrow="ALWAYS">
+                            <xAxis><CategoryAxis/></xAxis>
+                            <yAxis><NumberAxis/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+        </GridPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="18" bottom="14" left="18"/></padding>
+            <Button text="Students" onAction="#openStudents" styleClass="nav-square"/>
+            <Button text="Reports" onAction="#openReports" styleClass="nav-square"/>
+            <Button text="Import/Export" onAction="#openImportExport" styleClass="nav-square"/>
+            <Button text="Settings" onAction="#openSettings" styleClass="nav-square"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

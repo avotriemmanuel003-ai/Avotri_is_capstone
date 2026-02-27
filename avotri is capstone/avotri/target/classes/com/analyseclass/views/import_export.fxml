@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.analyseclass.ui.controllers.ImportExportController">
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Import / Export" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" text="Ready"/>
+                <ProgressBar fx:id="progressBar" prefWidth="220" visible="false"/>
+                <Label fx:id="progressText" text=""/>
+            </HBox>
+
+            <GridPane hgap="12" vgap="12" VBox.vgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="40"/>
+                    <ColumnConstraints percentWidth="60"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints percentHeight="46"/>
+                    <RowConstraints percentHeight="54"/>
+                </rowConstraints>
+
+                <!-- Import -->
+                <VBox spacing="10" styleClass="card" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                    <Label text="Import CSV" style="-fx-font-weight: 900;"/>
+                    <Label text="Import student records from a CSV file. Invalid rows will be skipped and written to an error report in /data."
+                           wrapText="true"/>
+                    <Button text="Choose CSV and Import" onAction="#importCsv"/>
+
+                    <HBox spacing="10">
+                        <Label text="Imported:"/>
+                        <Label fx:id="importedLbl" text="0"/>
+                        <Label text="Errors:"/>
+                        <Label fx:id="errorsLbl" text="0"/>
+                    </HBox>
+
+                    <TextArea fx:id="importLogArea" prefRowCount="6" editable="false" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- Export -->
+                <VBox spacing="10" styleClass="card" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                    <Label text="Export Options" style="-fx-font-weight: 900;"/>
+                    <Button text="Export Full Student List (CSV)" onAction="#exportAll"/>
+                    <Button text="Export Top Performers (CSV)" onAction="#exportTop"/>
+                    <Button text="Export At Risk (CSV)" onAction="#exportRisk"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="resultLabel" textFill="black"/>
+                </VBox>
+
+                <!-- Preview full width -->
+                <VBox spacing="8" styleClass="card" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2">
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                    <Label text="Preview" style="-fx-font-weight: 900;"/>
+                    <TableView fx:id="previewTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="idCol" text="Student ID" prefWidth="120"/>
+                            <TableColumn fx:id="nameCol" text="Name" prefWidth="180"/>
+                            <TableColumn fx:id="programmeCol" text="Programme" prefWidth="200"/>
+                            <TableColumn fx:id="gpaCol" text="GPA" prefWidth="80"/>
+                            <TableColumn fx:id="statusCol" text="Import Status / Error" prefWidth="300"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </GridPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="18" bottom="14" left="18"/></padding>
+            <Button text="Dashboard" onAction="#openDashboard" styleClass="nav-square"/>
+            <Button text="Students" onAction="#openStudents" styleClass="nav-square"/>
+            <Button text="Reports" onAction="#openReports" styleClass="nav-square"/>
+            <Button text="Import/Export" onAction="#openImportExport" styleClass="nav-square"/>
+            <Button text="Settings" onAction="#openSettings" styleClass="nav-square"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

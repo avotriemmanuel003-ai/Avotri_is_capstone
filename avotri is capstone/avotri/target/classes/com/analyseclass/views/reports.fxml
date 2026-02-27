@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.analyseclass.ui.controllers.ReportsController">
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+            <VBox spacing="6">
+                <Label text="Reports Overview" style="-fx-font-size: 22px; -fx-font-weight: 900;"/>
+                <HBox spacing="18">
+                    <Label text="Total:"/>
+                    <Label fx:id="lblTotal" text="0" style="-fx-font-weight: 900;"/>
+                    <Label text="At Risk:"/>
+                    <Label fx:id="lblAtRisk" text="0" style="-fx-font-weight: 900;"/>
+                    <Label text="At Risk %:"/>
+                    <Label fx:id="lblPercent" text="0%" style="-fx-font-weight: 900;"/>
+                    <Label text="Threshold:"/>
+                    <Label fx:id="lblThreshold" text="0.00" style="-fx-font-weight: 900;"/>
+                </HBox>
+            </VBox>
+
+            <TabPane VBox.vgrow="ALWAYS">
+                <tabs>
+                    <Tab text="At-Risk Students" closable="false">
+                        <VBox spacing="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <TableView fx:id="riskTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                                    <TableColumn fx:id="colName" text="Name" prefWidth="220"/>
+                                    <TableColumn fx:id="colProgramme" text="Programme" prefWidth="220"/>
+                                    <TableColumn fx:id="colGpa" text="GPA" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Programme Summary" closable="false">
+                        <VBox spacing="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <TableView fx:id="programmeTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colProgName" text="Programme" prefWidth="300"/>
+                                    <TableColumn fx:id="colProgCount" text="Count" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                </tabs>
+            </TabPane>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="18" bottom="14" left="18"/></padding>
+            <Button text="Dashboard" onAction="#openDashboard" styleClass="nav-square"/>
+            <Button text="Students" onAction="#openStudents" styleClass="nav-square"/>
+            <Button text="Import/Export" onAction="#openImportExport" styleClass="nav-square"/>
+            <Button text="Settings" onAction="#openSettings" styleClass="nav-square"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

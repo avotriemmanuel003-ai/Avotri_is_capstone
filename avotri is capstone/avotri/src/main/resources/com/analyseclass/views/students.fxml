@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
+
+    <!-- Title strip -->
+    <top>
+        <VBox spacing="6" styleClass="header-bar">
+            <padding><Insets top="14" right="16" bottom="10" left="16"/></padding>
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Separator/>
+        </VBox>
+    </top>
+
+    <!-- Main content -->
+    <center>
+        <StackPane>
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <HBox spacing="16" alignment="CENTER">
+                <VBox spacing="10" styleClass="card" prefWidth="420">
+                    <Label text="Quick Overview" styleClass="header-title"/>
+                    <Label text="Use the navigation buttons below to manage Students, Reports, Import/Export and Settings."
+                           wrapText="true"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label text="Tip: Keep your theme consistent using theme.css" styleClass="muted-text"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="card" prefWidth="420">
+                    <Label text="What you can do" styleClass="header-title"/>
+                    <Label text="• Add / Update / Delete students" wrapText="true"/>
+                    <Label text="• Generate reports" wrapText="true"/>
+                    <Label text="• Import and Export CSV records" wrapText="true"/>
+                    <Label text="• Change GPA threshold and theme" wrapText="true"/>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </center>
+
+    <!-- Bottom navigation (same buttons you had) -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER" styleClass="nav-bar">
+            <padding><Insets top="12" right="14" bottom="14" left="14"/></padding>
+
+            <Button text="Students" styleClass="nav-btn"/>
+            <Button text="Reports" styleClass="nav-btn"/>
+            <Button text="Import/Export" styleClass="nav-btn"/>
+            <Button text="Settings" styleClass="nav-btn"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
